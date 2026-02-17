@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>500GB External HDD – All About Sounds PH</title>
+
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f2f2f2;}
+header{background:#ee4d2d;color:white;padding:14px;text-align:center;font-weight:bold;}
+
+.free-banner{
+background:#16a34a;
+color:white;
+text-align:center;
+padding:10px;
+font-weight:bold;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.container{max-width:600px;margin:auto;padding:10px;}
+.card{background:white;border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+
+.price{color:#ee4d2d;font-size:28px;font-weight:bold;}
+.old{text-decoration:line-through;color:#999;font-size:14px;}
+
+.tag{display:inline-block;background:#fff1f0;color:#ee4d2d;padding:4px 8px;border-radius:5px;font-size:12px;margin-bottom:6px;}
+
+.urgent{background:#fff4e5;padding:8px;border-radius:6px;color:#d97706;font-weight:bold;margin-top:6px;}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin-bottom:8px;
+border-radius:6px;
+border:1px solid #ddd;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:14px;
+background:#ee4d2d;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+}
+
+/* Floating Messenger */
+.float{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#0084ff;
+color:white;
+padding:14px 18px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+z-index:999;
+}
+
+/* Buyer Popup */
+#buyerPopup{
+position:fixed;
+bottom:20px;
+left:20px;
+background:white;
+padding:10px 14px;
+border-radius:8px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+font-size:13px;
+display:none;
+z-index:999;
+}
+
+/* Thank You Popup */
+#thankYou{
+display:none;
+position:fixed;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+.popup-box{
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+max-width:300px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="free-banner">
+🚚 FREE SHIPPING TODAY – Limited Time Offer!
+</div>
+
+<header>
+All About Sounds PH • Official Store
+</header>
+
+<div class="container">
+
+<div class="card">
+<div class="tag">Best Seller • Trending</div>
+<h3>500GB External HDD with 60,000+ Songs</h3>
+<div class="price">₱1,500 <span class="old">₱3,500</span></div>
+
+<p>
+✔ Cash on Delivery<br>
+✔ Fast Shipping Nationwide<br>
+✔ Plug & Play Ready
+</p>
+
+<div class="urgent">
+Only <span id="slots">5</span> units left today!
+</div>
+
+<p style="color:#ee4d2d;font-weight:bold;">
+Sale ends in: <span id="timer">06:00:00</span>
+</p>
+</div>
+
+<div class="card">
+<h3>Order Now (COD)</h3>
+
+<form id="orderForm" action="https://formsubmit.co/solenjerllyn04@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="tel" name="phone" placeholder="09XXXXXXXXX" required>
+
+<textarea 
+name="address"
+placeholder="Complete Address (House No., Street, Brgy, Municipality/City)"
+required></textarea>
+
+<input type="text" name="landmark" placeholder="Nearest Landmark" required>
+
+<button type="submit">PLACE ORDER</button>
+</form>
+</div>
+
+</div>
+
+<a href="https://m.me/allaboutsoundsphmain" target="_blank" class="float">
+Chat Seller
+</a>
+
+<div id="buyerPopup"></div>
+
+<div id="thankYou">
+<div class="popup-box">
+<h3>Thank you for your order!</h3>
+<p>Estimated Delivery:</p>
+<p>2–3 days Visayas<br>3–5 days Luzon<br>4–8 days Mindanao</p>
+<p>Opening Messenger...</p>
+</div>
+</div>
+
+<script>
+// Countdown
+let seconds = 21600;
+setInterval(()=>{
+seconds--;
+let h = String(Math.floor(seconds/3600)).padStart(2,'0');
+let m = String(Math.floor((seconds%3600)/60)).padStart(2,'0');
+let s = String(seconds%60).padStart(2,'0');
+document.getElementById("timer").innerText = `${h}:${m}:${s}`;
+},1000);
+
+// Slots decrease
+let slots = Math.floor(Math.random()*3)+3;
+document.getElementById("slots").innerText = slots;
+setInterval(()=>{
+if(slots>1){slots--;document.getElementById("slots").innerText=slots;}
+},20000);
+
+// Buyer popup
+const names=["Maria","John","Anna","Mark","Liza","Carlo"];
+const places=["Metro Manila","Cebu","Davao","Bacolod","Iloilo"];
+
+function showBuyer(){
+let popup=document.getElementById("buyerPopup");
+let name=names[Math.floor(Math.random()*names.length)];
+let place=places[Math.floor(Math.random()*places.length)];
+popup.innerText=`${name} from ${place} just ordered`;
+popup.style.display="block";
+setTimeout(()=>{popup.style.display="none";},4000);
+}
+setInterval(showBuyer,7000);
+
+// Phone validation (PH)
+function isInvalidPhone(phone){
+return !/^09\d{9}$/.test(phone);
+}
+
+// Address validation (no comma required)
+function isIncompleteAddress(address){
+let a=address.toLowerCase();
+
+if(address.length < 15) return true;
+if(!a.includes("brgy") && !a.includes("barangay")) return true;
+if(!a.includes("city") && !a.includes("municipality") && !a.includes("town")) return true;
+
+return false;
+}
+
+// Submit
+document.getElementById("orderForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let name=this.name.value.trim();
+let phone=this.phone.value.trim();
+let address=this.address.value.trim();
+let landmark=this.landmark.value;
+
+// Validate phone
+if(isInvalidPhone(phone)){
+alert("Enter a valid Philippine mobile number (09XXXXXXXXX).");
+return;
+}
+
+// Validate address
+if(isIncompleteAddress(address)){
+alert("Please enter complete address:\nHouse No., Street, Brgy, Municipality/City");
+return;
+}
+
+// Show thank you
+document.getElementById("thankYou").style.display="flex";
+
+// Send email
+setTimeout(()=>{this.submit();},1000);
+
+// Messenger COD confirmation
+let msg=`New COD Order:%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}%0ALandmark: ${landmark}%0APayment: Cash on Delivery%0A%0APlease confirm my order.`;
+
+setTimeout(()=>{
+window.open(`https://m.me/allaboutsoundsphmain?text=${msg}`,"_blank");
+},6000);
+});
+</script>
+
+</body>
+</html>
